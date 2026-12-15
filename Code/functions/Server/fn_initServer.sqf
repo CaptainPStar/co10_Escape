@@ -4,8 +4,10 @@ if(!isServer) exitwith {};
 if(isNil("a3e_var_commonLibInitialized")) then {
 	call compile preprocessFileLineNumbers "Scripts\DRN\CommonLib\CommonLib.sqf";
 };
-
-
+// spawn patrol boats CREATED BY EMPEROR 
+        call compile preprocessFileLineNumbers "Island\PatrolBoatMarkers.sqf";
+        execVM "Scripts\spawnPatrolBoats.sqf";
+// spawn patrol boats CREATED BY EMPEROR 
 //Parse the parameters
 call a3e_fnc_parameterInit;
 
