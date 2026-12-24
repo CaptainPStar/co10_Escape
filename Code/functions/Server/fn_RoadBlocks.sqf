@@ -29,7 +29,11 @@ if(count(_roadConnectedTo) == 0) exitwith {["RoadSegment is has no connected roa
 
 _connectedRoad = _roadConnectedTo select 0;
 
-private _dir = [_roadConnectedTo select 0, _roadConnectedTo  select 1] call BIS_fnc_DirTo;
+private _dir = if (count _roadConnectedTo >= 2) then {
+    [_roadConnectedTo#0, _roadConnectedTo#1] call BIS_fnc_DirTo
+} else {
+    [_roadConnectedTo#0, _roadSegment] call BIS_fnc_DirTo
+};
 
 _pos = getPos _roadSegment;
 
